@@ -18,6 +18,8 @@ def validate_line(line):
         raise ValueError("entry must be a single line")
     if line != line.strip() or not line.strip():
         raise ValueError("entry must not be blank or padded")
+    if any(ord(ch) < 0x20 or ord(ch) == 0x7F for ch in line):
+        raise ValueError("entry must not contain control characters")
     line.encode("utf-8")
     return line
 
